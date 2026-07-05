@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luna — Bewerbung Duales Studium BWL · adidas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101010;
+    --paper:#f7f6f2;
+    --volt:#dcff3d;
+    --steel:#6e6e68;
+    --line:#dedcd2;
+    --white:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0.01em;line-height:0.95;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--steel);}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  @media(max-width:640px){.wrap{padding:0 20px;}}
+
+  /* ---------- three-stripe scroll progress (signature element) ---------- */
+  .track{
+    position:fixed;
+    top:0; right:0;
+    width:34px; height:100vh;
+    display:flex; gap:5px; justify-content:center;
+    padding:22px 0;
+    z-index:500;
+    pointer-events:none;
+  }
+  .lane{
+    width:5px; height:100%;
+    background:rgba(16,16,16,0.08);
+    border-radius:3px;
+    position:relative;
+    overflow:hidden;
+  }
+  .lane::after{
+    content:'';
+    position:absolute; left:0; top:0; width:100%;
+    height:var(--fill,0%);
+    background:var(--ink);
+    transition:height 0.08s linear;
+  }
+  .lane:nth-child(2)::after{background:var(--volt);}
+  @media(max-width:640px){.track{width:22px;}.lane{width:3px;}}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:34px;
+    z-index:400;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    background:transparent;
+    transition:background 0.3s ease, box-shadow 0.3s ease;
+  }
+  nav.scrolled{background:rgba(247,246,242,0.92); backdrop-filter:blur(6px); box-shadow:0 1px 0 var(--line);}
+  .nav-mark{font-family:'Anton',sans-serif;font-size:1.1rem;letter-spacing:0.02em;}
+  .nav-links{display:flex; gap:26px;}
+  .nav-links a{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--steel); position:relative; padding-bottom:3px;}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--ink);transition:width 0.25s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-links a:hover{color:var(--ink);}
+  @media(max-width:760px){.nav-links{display:none;}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    position:relative;
+    padding:120px 0 60px;
+  }
+  .hero-stripes{
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    display:flex; gap:14px; justify-content:flex-end; padding-right:70px;
+    z-index:0; pointer-events:none;
+  }
+  .hstripe{width:36px; background:var(--ink); opacity:0.05; transform:skewX(-12deg) translateY(-100%); transition:transform 1s cubic-bezier(.16,1,.3,1);}
+  .hstripe:nth-child(2){opacity:0.05; background:var(--ink);}
+  .hstripe:nth-child(3){background:var(--volt); opacity:0.5;}
+  .hero.loaded .hstripe{transform:skewX(-12deg) translateY(0%);}
+  .hero.loaded .hstripe:nth-child(1){transition-delay:0.05s;}
+  .hero.loaded .hstripe:nth-child(2){transition-delay:0.18s;}
+  .hero.loaded .hstripe:nth-child(3){transition-delay:0.31s;}
+
+  .hero-inner{position:relative; z-index:1;}
+  .hero .eyebrow{margin-bottom:18px; opacity:0; transform:translateY(10px); transition:all 0.6s ease 0.5s;}
+  .hero-title{font-size:clamp(3.4rem,10vw,7.5rem); opacity:0; transform:translateY(24px); transition:all 0.7s cubic-bezier(.16,1,.3,1) 0.6s;}
+  .hero-title .accent{color:var(--ink); -webkit-text-stroke:2px var(--ink); color:transparent;}
+  .hero.loaded .eyebrow, .hero.loaded .hero-title, .hero.loaded .hero-pitch, .hero.loaded .hero-cta{opacity:1; transform:translateY(0);}
+  .hero-pitch{max-width:520px; font-size:1.15rem; line-height:1.6; margin:26px 0 34px; color:#2b2b28; opacity:0; transform:translateY(18px); transition:all 0.7s ease 0.8s;}
+  .hero-cta{display:inline-flex; align-items:center; gap:10px; background:var(--ink); color:var(--white); font-family:'IBM Plex Mono',monospace; font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; padding:15px 26px; border-radius:2px; opacity:0; transform:translateY(18px); transition:all 0.7s ease 1s;}
+  .hero-cta:hover{background:var(--volt); color:var(--ink);}
+  .hero-cta .arrow{transition:transform 0.3s ease;}
+  .hero-cta:hover .arrow{transform:translateY(3px);}
+
+  .hero-meta{position:absolute; bottom:40px; left:32px; display:flex; gap:34px; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--steel);}
+  @media(max-width:640px){.hero-meta{display:none;}}
+
+  /* ---------- section shared ---------- */
+  section{padding:110px 0;}
+  .section-head{margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(2.2rem,5vw,3.4rem);}
+  .reveal{opacity:0; transform:translateY(30px); transition:all 0.7s cubic-bezier(.16,1,.3,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- about ---------- */
+  .about{display:grid; grid-template-columns:0.9fr 1.3fr; gap:64px; align-items:start;}
+  @media(max-width:800px){.about{grid-template-columns:1fr;}}
+  .portrait{aspect-ratio:4/5; background:var(--ink); border-radius:4px; position:relative; overflow:hidden; display:flex; align-items:flex-end; padding:20px;}
+  .portrait .ph{color:var(--white); font-family:'IBM Plex Mono',monospace; font-size:0.72rem; opacity:0.6;}
+  .portrait::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,transparent 40%, var(--volt) 220%); opacity:0.15;}
+  .about p{font-size:1.05rem; line-height:1.75; color:#2b2b28; margin-bottom:18px;}
+  .stat-row{display:flex; gap:0; margin-top:34px; border-top:1px solid var(--line);}
+  .stat{flex:1; padding:20px 20px 0 0; border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Anton',sans-serif; font-size:2.1rem;}
+  .stat .lbl{font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--steel); text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* ---------- warum adidas ---------- */
+  .warum{background:var(--ink); color:var(--white);}
+  .warum .eyebrow{color:rgba(255,255,255,0.5);}
+  .warum-lede{max-width:640px; font-size:1.1rem; line-height:1.7; color:rgba(255,255,255,0.85); margin-bottom:56px;}
+  .warum-lede strong{color:var(--volt); font-weight:500;}
+  .values{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:rgba(255,255,255,0.12);}
+  @media(max-width:760px){.values{grid-template-columns:1fr;}}
+  .value{background:var(--ink); padding:38px 30px; transition:transform 0.35s cubic-bezier(.16,1,.3,1), background 0.35s ease;}
+  .value:hover{background:#1a1a18; transform:translateY(-6px);}
+  .value .vnum{font-family:'IBM Plex Mono',monospace; color:var(--volt); font-size:0.78rem; margin-bottom:20px; display:block;}
+  .value h3{font-family:'Space Grotesk',sans-serif; font-weight:500; text-transform:none; font-size:1.25rem; margin-bottom:12px;}
+  .value p{font-size:0.92rem; line-height:1.6; color:rgba(255,255,255,0.65);}
+
+  /* ---------- werdegang ---------- */
+  .timeline{border-top:1px solid var(--line);}
+  .tl-item{display:grid; grid-template-columns:120px 1fr; gap:28px; padding:30px 0; border-bottom:1px solid var(--line); align-items:baseline;}
+  @media(max-width:600px){.tl-item{grid-template-columns:1fr; gap:6px;}}
+  .tl-item .yr{font-family:'IBM Plex Mono',monospace; font-size:0.95rem; color:var(--steel);}
+  .tl-item h3{font-family:'Space Grotesk',sans-serif; font-weight:500; text-transform:none; font-size:1.2rem; margin-bottom:6px;}
+  .tl-item p{color:var(--steel); font-size:0.95rem; line-height:1.55; max-width:560px;}
+
+  /* ---------- staerken ---------- */
+  .tags{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px;}
+  .tag{border:1px solid var(--line); background:var(--white); padding:24px 22px; border-radius:3px; transition:transform 0.3s cubic-bezier(.16,1,.3,1), border-color 0.3s ease, box-shadow 0.3s ease; cursor:default;}
+  .tag:hover{transform:translateY(-5px) rotate(-0.4deg); border-color:var(--ink); box-shadow:5px 5px 0 var(--volt);}
+  .tag .ticon{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--steel); margin-bottom:14px; display:block;}
+  .tag h3{font-family:'Space Grotesk',sans-serif; font-weight:500; text-transform:none; font-size:1.05rem;}
+
+  /* ---------- kontakt ---------- */
+  .kontakt{text-align:center;}
+  .kontakt h2{font-size:clamp(2.4rem,7vw,5rem); margin-bottom:24px;}
+  .kontakt p{max-width:480px; margin:0 auto 40px; color:var(--steel); font-size:1.05rem; line-height:1.6;}
+  .kontakt-row{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+  .kbtn{display:inline-flex; align-items:center; gap:10px; padding:16px 30px; font-family:'IBM Plex Mono',monospace; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; border-radius:2px; border:1px solid var(--ink);}
+  .kbtn.primary{background:var(--ink); color:var(--white);}
+  .kbtn.primary:hover{background:var(--volt); color:var(--ink); border-color:var(--volt);}
+  .kbtn.secondary:hover{background:var(--ink); color:var(--white);}
+
+  footer{padding:36px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--steel); flex-wrap:wrap; gap:10px;}
+
+  .note{background:var(--volt); color:var(--ink); font-family:'IBM Plex Mono',monospace; font-size:0.72rem; padding:3px 8px; border-radius:2px; display:inline-block;}
+</style>
+</head>
+<body>
+
+<div class="track">
+  <div class="lane" id="lane1"></div>
+  <div class="lane" id="lane2"></div>
+  <div class="lane" id="lane3"></div>
+</div>
+
+<nav id="nav">
+  <div class="nav-mark">LUNA</div>
+  <div class="nav-links">
+    <a href="#about">Über mich</a>
+    <a href="#warum">Warum adidas</a>
+    <a href="#werdegang">Werdegang</a>
+    <a href="#staerken">Stärken</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+</nav>
+
+<header class="hero" id="hero">
+  <div class="hero-stripes">
+    <div class="hstripe"></div>
+    <div class="hstripe"></div>
+    <div class="hstripe"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Bewerbung · Duales Studium BWL · adidas AG</div>
+    <h1 class="hero-title">LUNA <span class="accent">[NACHNAME]</span></h1>
+    <p class="hero-pitch">Aufgewachsen dort, wo die drei Streifen zu Hause sind. Ich bringe Zahlenverständnis, Ausdauer und Lust auf Verantwortung mit — und will beweisen, dass ich das nächste Rennen mit adidas laufen will.</p>
+    <a href="#about" class="hero-cta">Bewerbung ansehen <span class="arrow">↓</span></a>
+  </div>
+  <div class="hero-meta">
+    <span>Herzogenaurach, DE</span>
+    <span>Start: <span class="note">Herbst 2026</span></span>
+    <span>Abitur 2026</span>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">01 — Über mich</div>
+      <h2>Präzise, neugierig,<br>immer in Bewegung.</h2>
+    </div>
+    <div class="about">
+      <div class="portrait reveal">
+        <span class="ph">[ Foto einfügen ]</span>
+      </div>
+      <div class="reveal">
+        <p>Ich habe 2026 mein Abitur am Gymnasium Herzogenaurach gemacht — direkt vor der Haustür von adidas. Zahlen, Analyse und unternehmerisches Denken haben mich schon immer gereizt, deshalb möchte ich mein duales Studium im Bereich BWL genau hier beginnen, wo Sport und Wirtschaft zusammenkommen.</p>
+        <p>Nebenbei backe ich seit meiner Kindheit leidenschaftlich gern — eine Mischung aus Genauigkeit, Geduld und Kreativität, die ich auch in analytische Aufgaben mitnehme. Ich fühle mich in lebendigen, energiegeladenen Umgebungen am wohlsten und bringe genau diese Energie gern in ein Team ein.</p>
+        <div class="stat-row">
+          <div class="stat"><div class="num" data-count="2026">0</div><div class="lbl">Abitur</div></div>
+          <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">Stationen im Lebenslauf</div></div>
+          <div class="stat"><div class="num" data-count="100">0</div><div class="lbl">% Einsatzbereitschaft</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="warum" id="warum">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">02 — Warum adidas</div>
+      <h2 style="color:#fff;">Drei Werte.<br>Drei Streifen.</h2>
+    </div>
+    <p class="warum-lede reveal">adidas ist für mich nicht irgendeine Marke — <strong>ich bin buchstäblich in ihrem Schatten aufgewachsen</strong>. Ich kenne die Wirkung, die dieses Unternehmen auf meine Stadt und die Region hat, und will Teil eines Teams sein, das Sport, Innovation und Wirtschaft täglich zusammenbringt.</p>
+    <div class="values reveal">
+      <div class="value">
+        <span class="vnum">01</span>
+        <h3>Performance</h3>
+        <p>Ich will mit klaren Ergebnissen überzeugen — im Studium genauso wie im Job. Fortschritt ist für mich messbar, nicht nur gefühlt.</p>
+      </div>
+      <div class="value">
+        <span class="vnum">02</span>
+        <h3>Leidenschaft</h3>
+        <p>Ob beim Backen oder beim Tüfteln an Zahlen: Ich gebe Dingen, die mir wichtig sind, alles. Diese Energie will ich bei adidas einbringen.</p>
+      </div>
+      <div class="value">
+        <span class="vnum">03</span>
+        <h3>Teamgeist</h3>
+        <p>Ich arbeite gern in lebendigen, offenen Umgebungen — und weiß, dass die besten Ergebnisse im Team entstehen, nicht im Alleingang.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="werdegang">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">03 — Werdegang</div>
+      <h2>Mein Weg bisher.</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="yr">2026</div>
+        <div>
+          <h3>Abitur — Gymnasium Herzogenaurach</h3>
+          <p>Schwerpunkte mit Bezug zu Wirtschaft und Analytik; Abschluss meiner Schulzeit in der Heimatstadt von adidas.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="yr">laufend</div>
+        <div>
+          <h3>Minijob — Raumausstattung Drebinger</h3>
+          <p>Langjährige Mitarbeit im Kundenkontakt und in der Organisation — Zuverlässigkeit und Verantwortungsbewusstsein im Arbeitsalltag.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="yr">07/2024</div>
+        <div>
+          <h3>Praktikum — Blumenladen Gauch</h3>
+          <p>Einblicke in Teamarbeit, Kundenberatung und kreatives Arbeiten im Tagesgeschäft eines kleinen Unternehmens.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="staerken">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">04 — Stärken</div>
+      <h2>Was ich mitbringe.</h2>
+    </div>
+    <div class="tags reveal">
+      <div class="tag"><span class="ticon">// analytik</span><h3>Zahlenverständnis</h3></div>
+      <div class="tag"><span class="ticon">// denken</span><h3>Analytisches Denken</h3></div>
+      <div class="tag"><span class="ticon">// austausch</span><h3>Kommunikationsstärke</h3></div>
+      <div class="tag"><span class="ticon">// struktur</span><h3>Organisationstalent</h3></div>
+      <div class="tag"><span class="ticon">// kreativ</span><h3>Kreativität (Backen)</h3></div>
+      <div class="tag"><span class="ticon">// team</span><h3>Teamgeist</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="kontakt">
+  <div class="wrap">
+    <div class="eyebrow reveal">05 — Kontakt</div>
+    <h2 class="reveal">Startschuss?<br>Gerne.</h2>
+    <p class="reveal">Ich freue mich auf ein Gespräch — ob per Mail, Telefon oder direkt vor Ort in Herzogenaurach.</p>
+    <div class="kontakt-row reveal">
+      <a href="mailto:luna.[nachname]@email.de?subject=Bewerbung%20Duales%20Studium%20BWL" class="kbtn primary">✉ E-Mail schreiben</a>
+      <a href="#" class="kbtn secondary">☎ [Telefonnummer]</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="width:100%; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+    <span>Luna [Nachname] — Herzogenaurach</span>
+    <span>Bewerbung Duales Studium BWL · adidas AG</span>
+  </div>
+</footer>
+
+<script>
+  // Nav background on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Hero load-in
+  window.addEventListener('load', () => {
+    document.getElementById('hero').classList.add('loaded');
+  });
+
+  // Three-stripe scroll progress (signature element)
+  const lanes = [document.getElementById('lane1'), document.getElementById('lane2'), document.getElementById('lane3')];
+  function updateTrack(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+    lanes[0].style.setProperty('--fill', pct + '%');
+    lanes[1].style.setProperty('--fill', Math.max(0, pct - 6) + '%');
+    lanes[2].style.setProperty('--fill', Math.max(0, pct - 12) + '%');
+  }
+  window.addEventListener('scroll', updateTrack);
+  updateTrack();
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Count-up stats
+  const counters = document.querySelectorAll('[data-count]');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count'), 10);
+        let start = 0;
+        const duration = 900;
+        const startTime = performance.now();
+        function tick(now){
+          const progress = Math.min(1, (now - startTime) / duration);
+          el.textContent = Math.floor(progress * target);
+          if(progress < 1) requestAnimationFrame(tick);
+          else el.textContent = target;
+        }
+        requestAnimationFrame(tick);
+        counterIO.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterIO.observe(el));
+
+  // Smooth nav active link (simple)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if(target) target.scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+
+</body>
+</html>
